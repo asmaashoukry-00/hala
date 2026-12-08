@@ -26,6 +26,7 @@
             background-color: var(--paper-light);
             color: var(--ivory-ink);
             min-height: 100vh;
+            min-height: 100dvh;
             overflow-x: hidden;
         }
 
@@ -150,7 +151,8 @@
             opacity: 0;
             filter: blur(5px);
             transform: scale(1.04);
-            transition: opacity 1.35s ease, filter 1.4s ease, transform 6.5s ease-out;
+            will-change: opacity, transform, filter;
+            transition: opacity 1.15s ease, filter 1.2s ease, transform 6.5s ease-out;
         }
 
         .scene-media.active-video {
@@ -206,6 +208,7 @@
             position: relative;
             z-index: 2;
             min-height: 100vh;
+            min-height: 100dvh;
             padding: 30px 48px;
             display: flex;
             flex-direction: column;
@@ -390,21 +393,71 @@
             .open-bottom {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 28px;
+                gap: 20px;
+                padding-top: 24px;
             }
         }
 
         @media (max-width: 600px) {
             .open-hero {
-                padding: 20px;
+                padding: 16px 18px 20px;
+            }
+
+            .floating-brand img {
+                height: 44px;
             }
 
             .drop-logo {
                 height: 115px;
             }
 
-            .timer-strip {
+            .open-bottom {
                 gap: 14px;
+                padding-top: 16px;
+            }
+
+            .hero-statement {
+                font-size: clamp(1.7rem, 7.2vw, 2.25rem);
+                line-height: 1.15;
+                margin-bottom: 6px;
+            }
+
+            .hero-summary {
+                font-size: 0.84rem;
+                line-height: 1.55;
+            }
+
+            .side-actions {
+                gap: 12px;
+                width: 100%;
+            }
+
+            .open-timer {
+                gap: 6px;
+                width: 100%;
+            }
+
+            .timer-caption {
+                font-size: 0.76rem;
+                padding-bottom: 5px;
+            }
+
+            .timer-strip {
+                gap: 12px;
+            }
+
+            .slot-digits {
+                font-size: 1.35rem;
+            }
+
+            .slot-unit {
+                font-size: 0.68rem;
+                margin-top: 2px;
+            }
+
+            .whatsapp-btn {
+                padding: 8px 16px;
+                font-size: 0.82rem;
             }
         }
     </style>
@@ -421,19 +474,19 @@
         <video class="scene-media active-video" autoplay muted playsinline preload="auto">
             <source src="video1.mp4" type="video/mp4">
         </video>
-        <video class="scene-media" muted playsinline preload="auto">
+        <video class="scene-media" muted playsinline preload="metadata">
             <source src="video2.mp4" type="video/mp4">
         </video>
-        <video class="scene-media" muted playsinline preload="auto">
+        <video class="scene-media" muted playsinline preload="metadata">
             <source src="video3.mp4" type="video/mp4">
         </video>
-        <video class="scene-media" muted playsinline preload="auto">
+        <video class="scene-media" muted playsinline preload="metadata">
             <source src="video4.mp4" type="video/mp4">
         </video>
-        <video class="scene-media" muted playsinline preload="auto">
+        <video class="scene-media" muted playsinline preload="metadata">
             <source src="video5.mp4" type="video/mp4">
         </video>
-        <video class="scene-media" muted playsinline preload="auto">
+        <video class="scene-media" muted playsinline preload="metadata">
             <source src="video6.mp4" type="video/mp4">
         </video>
     </div>
@@ -498,38 +551,77 @@
             setTimeout(() => {
                 intro.classList.add('finished');
                 document.body.classList.add('hero-live');
-            }, 2250);
+            }, 1450);
         });
 
         const backdrop = document.getElementById('videoBackdrop');
         const mediaList = Array.from(document.querySelectorAll('.scene-media'));
         let activeVideoIdx = 0;
+        let isTransitioning = false;
+
+        function prepareVideo(idx) {
+            const vid = mediaList[idx];
+            if (!vid) return;
+            if (vid.preload !== 'auto') {
+                vid.preload = 'auto';
+                vid.load();
+            }
+        }
 
         function playNextVideo(targetIdx) {
-            if (targetIdx === activeVideoIdx || !mediaList[targetIdx]) return;
+            if (isTransitioning || targetIdx === activeVideoIdx || !mediaList[targetIdx]) return;
+            isTransitioning = true;
 
             const current = mediaList[activeVideoIdx];
             const upcoming = mediaList[targetIdx];
 
-            backdrop.classList.add('scene-shifting');
+            upcoming.preload = 'auto';
             upcoming.currentTime = 0;
-            upcoming.play().catch(() => {});
+            const playPromise = upcoming.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {});
+            }
+
+            backdrop.classList.add('scene-shifting');
             upcoming.classList.add('active-video');
             current.classList.remove('active-video');
 
             setTimeout(() => {
                 backdrop.classList.remove('scene-shifting');
-            }, 950);
+                current.pause();
+                current.currentTime = 0;
+                isTransitioning = false;
+                prepareVideo((targetIdx + 1) % mediaList.length);
+            }, 1150);
 
             activeVideoIdx = targetIdx;
         }
 
         mediaList.forEach((vid, idx) => {
+            vid.addEventListener('loadedmetadata', () => {
+                if (idx === (activeVideoIdx + 1) % mediaList.length) {
+                    prepareVideo(idx);
+                }
+            });
+
+            vid.addEventListener('timeupdate', () => {
+                if (idx !== activeVideoIdx || !vid.duration || Number.isNaN(vid.duration)) return;
+                const nextIdx = (idx + 1) % mediaList.length;
+                if (vid.duration - vid.currentTime <= 2.2) {
+                    prepareVideo(nextIdx);
+                }
+                if (vid.duration - vid.currentTime <= 0.65) {
+                    playNextVideo(nextIdx);
+                }
+            });
+
             vid.addEventListener('ended', () => {
                 const next = (idx + 1) % mediaList.length;
                 playNextVideo(next);
             });
         });
+
+        setTimeout(() => prepareVideo(1), 600);
 
         const targetLaunchDate = new Date('2027-01-01T00:00:00').getTime();
 
