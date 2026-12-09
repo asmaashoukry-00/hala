@@ -34,12 +34,14 @@
         .intro-screen {
             position: fixed;
             inset: 0;
-            background-color: var(--paper-light);
+            background:
+                radial-gradient(circle at 50% 50%, rgba(255, 253, 249, 0.95) 0%, var(--paper-light) 72%);
             z-index: 999;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
             transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
         }
 
@@ -49,73 +51,129 @@
             pointer-events: none;
         }
 
-        .ripple-emblem-wrap {
+        .intro-stage {
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 28px 36px;
         }
 
-        .ripple-emblem-wrap::before {
-            content: "";
+        .ambient-glow {
             position: absolute;
-            width: 150px;
-            height: 150px;
+            width: 240px;
+            height: 240px;
             border-radius: 50%;
-            border: 1px solid rgba(109, 28, 41, 0.35);
+            background: radial-gradient(
+                circle,
+                rgba(158, 45, 63, 0.22) 0%,
+                rgba(109, 28, 41, 0.09) 45%,
+                transparent 72%
+            );
+            filter: blur(18px);
             opacity: 0;
-            animation: haloExpand 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+            transform: scale(0.45);
+            animation: glowPulseIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+            pointer-events: none;
         }
 
-        @keyframes haloExpand {
+        @keyframes glowPulseIn {
             0% {
                 opacity: 0;
-                transform: scale(0.55);
+                transform: scale(0.45);
             }
-            40% {
-                opacity: 0.75;
+            45% {
+                opacity: 0.95;
+                transform: scale(1.15);
             }
             100% {
-                opacity: 0;
-                transform: scale(1.65);
+                opacity: 0.55;
+                transform: scale(1.35);
             }
+        }
+
+        .logo-light-frame {
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
         }
 
         .drop-logo {
             position: relative;
-            z-index: 2;
+            z-index: 1;
             height: 152px;
             width: auto;
             max-width: 82vw;
             object-fit: contain;
-            opacity: 0;
-            transform: translateY(28px) scale(0.88);
-            animation: logoCalmRise 2.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+            clip-path: inset(100% 0 0 0);
+            transform: scale(1.05);
+            animation: logoUnveil 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
         }
 
-        @keyframes logoCalmRise {
+        @keyframes logoUnveil {
             0% {
-                opacity: 0;
-                transform: translateY(28px) scale(0.88);
-                filter: brightness(0.95);
+                clip-path: inset(100% 0 0 0);
+                transform: scale(1.05);
+                opacity: 0.2;
             }
-            55% {
+            65% {
+                clip-path: inset(0% 0 0 0);
+                transform: scale(1.01);
                 opacity: 1;
-                transform: translateY(-4px) scale(1.03);
-                filter: brightness(1.06);
             }
             100% {
+                clip-path: inset(0% 0 0 0);
+                transform: scale(1);
                 opacity: 1;
-                transform: translateY(0) scale(1.01);
-                filter: brightness(1);
+            }
+        }
+
+        .shimmer-beam {
+            position: absolute;
+            top: -20%;
+            left: -65%;
+            z-index: 3;
+            width: 48%;
+            height: 140%;
+            background: linear-gradient(
+                115deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.15) 35%,
+                rgba(255, 255, 255, 0.78) 50%,
+                rgba(255, 255, 255, 0.15) 65%,
+                transparent 100%
+            );
+            transform: skewX(-18deg);
+            opacity: 0;
+            pointer-events: none;
+            animation: beamSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+        }
+
+        @keyframes beamSweep {
+            0% {
+                left: -65%;
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            85% {
+                opacity: 0.9;
+            }
+            100% {
+                left: 135%;
+                opacity: 0;
             }
         }
 
         .sweep-line {
             width: 0;
             height: 2px;
-            margin-top: 10px;
+            margin-top: 8px;
             background: linear-gradient(90deg, transparent, var(--burgundy), var(--burgundy-soft), transparent);
             animation: sweepAcross 1.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
         }
@@ -468,8 +526,12 @@
 </head>
 <body>
     <div class="intro-screen" id="introScreen">
-        <div class="ripple-emblem-wrap">
-            <img src="hala-logo-a.png" alt="الشعار" class="drop-logo">
+        <div class="intro-stage">
+            <div class="ambient-glow"></div>
+            <div class="logo-light-frame">
+                <img src="hala-logo-a.png" alt="الشعار" class="drop-logo">
+                <span class="shimmer-beam" aria-hidden="true"></span>
+            </div>
         </div>
         <div class="sweep-line"></div>
     </div>
@@ -555,7 +617,7 @@
             setTimeout(() => {
                 intro.classList.add('finished');
                 document.body.classList.add('hero-live');
-            }, 1450);
+            }, 2050);
         });
 
         const backdrop = document.getElementById('videoBackdrop');
