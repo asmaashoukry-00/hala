@@ -14,6 +14,9 @@
             --ivory-ink: #fbf9f4;
             --burgundy: #6d1c29;
             --burgundy-soft: #9e2d3f;
+            --gold-deep: #9c742b;
+            --gold-bright: #e4c274;
+            --gold-soft: #f3deb0;
         }
 
         * {
@@ -35,7 +38,7 @@
             position: fixed;
             inset: 0;
             background:
-                radial-gradient(circle at 50% 50%, rgba(255, 253, 249, 0.95) 0%, var(--paper-light) 72%);
+                radial-gradient(circle at 50% 48%, rgba(255, 252, 245, 0.97) 0%, var(--paper-light) 74%);
             z-index: 999;
             display: flex;
             flex-direction: column;
@@ -56,39 +59,66 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 28px 36px;
+            padding: 36px 54px;
+        }
+
+        /* إطار ذهبي خفيف يفتح حول اللوجو كختم معرض ثم يهدأ */
+        .seal-frame {
+            position: absolute;
+            inset: 6px 14px;
+            border-radius: 26px;
+            border: 1px solid rgba(228, 194, 116, 0.55);
+            opacity: 0;
+            transform: scale(0.92);
+            pointer-events: none;
+            animation: sealFrameReveal 2.1s cubic-bezier(0.19, 1, 0.22, 1) 0.14s forwards;
+        }
+
+        @keyframes sealFrameReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            45% {
+                opacity: 0.72;
+                transform: scale(1.02);
+            }
+            100% {
+                opacity: 0.18;
+                transform: scale(1.05);
+            }
         }
 
         .ambient-glow {
             position: absolute;
-            width: 240px;
-            height: 240px;
+            width: 280px;
+            height: 280px;
             border-radius: 50%;
             background: radial-gradient(
                 circle,
-                rgba(158, 45, 63, 0.22) 0%,
-                rgba(109, 28, 41, 0.09) 45%,
-                transparent 72%
+                rgba(228, 194, 116, 0.24) 0%,
+                rgba(156, 116, 43, 0.08) 54%,
+                transparent 76%
             );
-            filter: blur(18px);
+            filter: blur(28px);
             opacity: 0;
-            transform: scale(0.45);
-            animation: glowPulseIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+            transform: scale(0.7);
+            animation: glowCalmIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
             pointer-events: none;
         }
 
-        @keyframes glowPulseIn {
+        @keyframes glowCalmIn {
             0% {
                 opacity: 0;
-                transform: scale(0.45);
+                transform: scale(0.7);
             }
-            45% {
-                opacity: 0.95;
-                transform: scale(1.15);
+            58% {
+                opacity: 0.78;
+                transform: scale(1.12);
             }
             100% {
-                opacity: 0.55;
-                transform: scale(1.35);
+                opacity: 0.42;
+                transform: scale(1.22);
             }
         }
 
@@ -99,9 +129,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 18px;
+            border-radius: 22px;
+            padding: 10px 16px;
         }
 
+        /* ظهور اللوجو بالكامل بصعود ناعم من خط الارتكاز الذهبي */
         .drop-logo {
             position: relative;
             z-index: 1;
@@ -109,73 +141,69 @@
             width: auto;
             max-width: 82vw;
             object-fit: contain;
-            clip-path: inset(100% 0 0 0);
-            transform: scale(1.05);
-            animation: logoUnveil 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+            opacity: 0;
+            transform: translateY(28px) scale(0.97);
+            filter: blur(4px) drop-shadow(0 0 0 rgba(156, 116, 43, 0));
+            animation: logoExhibitionLift 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
         }
 
-        @keyframes logoUnveil {
+        @keyframes logoExhibitionLift {
             0% {
-                clip-path: inset(100% 0 0 0);
-                transform: scale(1.05);
-                opacity: 0.2;
+                opacity: 0;
+                transform: translateY(28px) scale(0.97);
+                filter: blur(4px) drop-shadow(0 0 0 rgba(156, 116, 43, 0));
             }
-            65% {
-                clip-path: inset(0% 0 0 0);
-                transform: scale(1.01);
-                opacity: 1;
+            60% {
+                opacity: 0.96;
+                transform: translateY(-2px) scale(1.012);
+                filter: blur(0.6px) drop-shadow(0 10px 22px rgba(156, 116, 43, 0.22));
             }
             100% {
-                clip-path: inset(0% 0 0 0);
-                transform: scale(1);
                 opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0) drop-shadow(0 6px 14px rgba(156, 116, 43, 0.14));
             }
         }
 
         .shimmer-beam {
             position: absolute;
-            top: -20%;
-            left: -65%;
+            inset: 0;
             z-index: 3;
-            width: 48%;
-            height: 140%;
             background: linear-gradient(
-                115deg,
-                transparent 0%,
-                rgba(255, 255, 255, 0.15) 35%,
-                rgba(255, 255, 255, 0.78) 50%,
-                rgba(255, 255, 255, 0.15) 65%,
-                transparent 100%
+                105deg,
+                transparent 36%,
+                rgba(243, 222, 176, 0.04) 45%,
+                rgba(243, 222, 176, 0.38) 50%,
+                rgba(243, 222, 176, 0.04) 55%,
+                transparent 64%
             );
-            transform: skewX(-18deg);
+            transform: translateX(-125%);
             opacity: 0;
             pointer-events: none;
-            animation: beamSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+            animation: specularGlide 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.08s forwards;
         }
 
-        @keyframes beamSweep {
-            0% {
-                left: -65%;
-                opacity: 0;
-            }
-            20% {
-                opacity: 1;
-            }
-            85% {
-                opacity: 0.9;
-            }
-            100% {
-                left: 135%;
-                opacity: 0;
-            }
+        @keyframes specularGlide {
+            0% { transform: translateX(-125%); opacity: 0; }
+            25% { opacity: 0.85; }
+            100% { transform: translateX(125%); opacity: 0; }
         }
 
         .sweep-line {
             width: 0;
-            height: 2px;
-            margin-top: 8px;
-            background: linear-gradient(90deg, transparent, var(--burgundy), var(--burgundy-soft), transparent);
-            animation: sweepAcross 1.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+            height: 1.5px;
+            margin-top: 12px;
+            border-radius: 999px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(156, 116, 43, 0.45),
+                var(--gold-bright),
+                rgba(156, 116, 43, 0.45),
+                transparent
+            );
+            box-shadow: 0 0 10px rgba(228, 194, 116, 0.28);
+            animation: sweepAcross 1.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
         }
 
         @keyframes sweepAcross {
@@ -183,13 +211,13 @@
                 width: 0;
                 opacity: 0;
             }
-            50% {
-                width: 190px;
-                opacity: 1;
+            55% {
+                width: 210px;
+                opacity: 0.95;
             }
             100% {
-                width: 60px;
-                opacity: 0;
+                width: 120px;
+                opacity: 0.45;
             }
         }
 
@@ -234,7 +262,7 @@
             pointer-events: none;
             background:
                 radial-gradient(circle at 22% 28%, rgba(251, 249, 244, 0.18) 0%, rgba(245, 241, 232, 0.03) 48%, transparent 72%),
-                radial-gradient(circle at 78% 72%, rgba(158, 45, 63, 0.06) 0%, transparent 55%);
+                radial-gradient(circle at 78% 72%, rgba(228, 194, 116, 0.08) 0%, transparent 55%);
             filter: blur(26px);
             opacity: 0.65;
             animation: hazeDrift 11s ease-in-out infinite alternate;
@@ -432,13 +460,15 @@
             border: 1px solid rgba(251, 249, 244, 0.34);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+            transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
         }
 
         .whatsapp-btn:hover {
-            background: rgba(109, 28, 41, 0.78);
-            border-color: rgba(251, 249, 244, 0.55);
-            transform: translateY(-2px);
+            background: rgba(228, 194, 116, 0.16);
+            border-color: rgba(228, 194, 116, 0.78);
+            color: var(--gold-soft);
+            box-shadow: 0 6px 20px rgba(228, 194, 116, 0.16);
+            transform: translateY(-1px);
         }
 
         .whatsapp-btn svg {
@@ -526,9 +556,10 @@
 <body>
     <div class="intro-screen" id="introScreen">
         <div class="intro-stage">
+            <div class="seal-frame" aria-hidden="true"></div>
             <div class="ambient-glow"></div>
             <div class="logo-light-frame">
-                <img src="vr-black.png" alt="الشعار" class="drop-logo">
+                <img src="vr-gold.png" alt="الشعار" class="drop-logo">
                 <span class="shimmer-beam" aria-hidden="true"></span>
             </div>
         </div>
@@ -553,6 +584,18 @@
         </video>
         <video class="scene-media" muted playsinline preload="metadata">
             <source src="video6.mp4" type="video/mp4">
+        </video>
+        <video class="scene-media" muted playsinline preload="metadata">
+            <source src="video7.mp4" type="video/mp4">
+        </video>
+        <video class="scene-media" muted playsinline preload="metadata">
+            <source src="video8.mp4" type="video/mp4">
+        </video>
+        <video class="scene-media" muted playsinline preload="metadata">
+            <source src="video9.mp4" type="video/mp4">
+        </video>
+        <video class="scene-media" muted playsinline preload="metadata">
+            <source src="video10.mp4" type="video/mp4">
         </video>
     </div>
 
@@ -621,7 +664,7 @@
             setTimeout(() => {
                 intro.classList.add('finished');
                 document.body.classList.add('hero-live');
-            }, 2050);
+            }, 2350);
         });
 
         const backdrop = document.getElementById('videoBackdrop');
@@ -645,7 +688,7 @@
             const current = mediaList[activeVideoIdx];
             const upcoming = mediaList[targetIdx];
 
-            upcoming.preload = 'auto';
+            prepareVideo(targetIdx);
             upcoming.currentTime = 0;
             const playPromise = upcoming.play();
             if (playPromise && typeof playPromise.catch === 'function') {
