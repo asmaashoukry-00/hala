@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>قريباً الافتتاح</title>
+    <title>ڤي آر بلازا — قريباً الافتتاح</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -17,6 +17,11 @@
             --gold-deep: #9c742b;
             --gold-bright: #e4c274;
             --gold-soft: #f3deb0;
+            --wa-real: #25d366;
+            --wa-real-dark: #1ea952;
+            --wa-real-glow: rgba(37, 211, 102, 0.34);
+            --brand-mark-h: clamp(72px, 8.8vw, 112px);
+            --brand-mark-h-mobile: clamp(56px, 15vw, 76px);
         }
 
         * {
@@ -62,7 +67,6 @@
             padding: 36px 54px;
         }
 
-        /* إطار ذهبي خفيف يفتح حول اللوجو كختم معرض ثم يهدأ */
         .seal-frame {
             position: absolute;
             inset: 6px 14px;
@@ -75,18 +79,9 @@
         }
 
         @keyframes sealFrameReveal {
-            0% {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            45% {
-                opacity: 0.72;
-                transform: scale(1.02);
-            }
-            100% {
-                opacity: 0.18;
-                transform: scale(1.05);
-            }
+            0% { opacity: 0; transform: scale(0.9); }
+            45% { opacity: 0.72; transform: scale(1.02); }
+            100% { opacity: 0.18; transform: scale(1.05); }
         }
 
         .ambient-glow {
@@ -108,18 +103,9 @@
         }
 
         @keyframes glowCalmIn {
-            0% {
-                opacity: 0;
-                transform: scale(0.7);
-            }
-            58% {
-                opacity: 0.78;
-                transform: scale(1.12);
-            }
-            100% {
-                opacity: 0.42;
-                transform: scale(1.22);
-            }
+            0% { opacity: 0; transform: scale(0.7); }
+            58% { opacity: 0.78; transform: scale(1.12); }
+            100% { opacity: 0.42; transform: scale(1.22); }
         }
 
         .logo-light-frame {
@@ -133,7 +119,6 @@
             padding: 10px 16px;
         }
 
-        /* ظهور اللوجو بالكامل بصعود ناعم من خط الارتكاز الذهبي */
         .drop-logo {
             position: relative;
             z-index: 1;
@@ -207,18 +192,9 @@
         }
 
         @keyframes sweepAcross {
-            0% {
-                width: 0;
-                opacity: 0;
-            }
-            55% {
-                width: 210px;
-                opacity: 0.95;
-            }
-            100% {
-                width: 120px;
-                opacity: 0.45;
-            }
+            0% { width: 0; opacity: 0; }
+            55% { width: 210px; opacity: 0.95; }
+            100% { width: 120px; opacity: 0.45; }
         }
 
         .video-backdrop {
@@ -261,26 +237,17 @@
             z-index: 1;
             pointer-events: none;
             background:
-                radial-gradient(circle at 22% 28%, rgba(251, 249, 244, 0.18) 0%, rgba(245, 241, 232, 0.03) 48%, transparent 72%),
-                radial-gradient(circle at 78% 72%, rgba(228, 194, 116, 0.08) 0%, transparent 55%);
+                radial-gradient(circle at 22% 28%, rgba(251, 249, 244, 0.16) 0%, rgba(245, 241, 232, 0.03) 48%, transparent 72%),
+                radial-gradient(circle at 78% 72%, rgba(228, 194, 116, 0.1) 0%, transparent 55%);
             filter: blur(26px);
             opacity: 0.65;
             animation: hazeDrift 11s ease-in-out infinite alternate;
         }
 
         @keyframes hazeDrift {
-            0% {
-                transform: translate3d(-2%, -1.5%, 0) scale(1);
-                opacity: 0.55;
-            }
-            50% {
-                transform: translate3d(1.5%, 1%, 0) scale(1.03);
-                opacity: 0.72;
-            }
-            100% {
-                transform: translate3d(2.5%, -1%, 0) scale(1.01);
-                opacity: 0.58;
-            }
+            0% { transform: translate3d(-2%, -1.5%, 0) scale(1); opacity: 0.55; }
+            50% { transform: translate3d(1.5%, 1%, 0) scale(1.03); opacity: 0.72; }
+            100% { transform: translate3d(2.5%, -1%, 0) scale(1.01); opacity: 0.58; }
         }
 
         .subtle-dark-scrim {
@@ -288,56 +255,91 @@
             inset: 0;
             z-index: 1;
             pointer-events: none;
-            background: linear-gradient(180deg, rgba(15, 13, 12, 0.24) 0%, rgba(15, 13, 12, 0.12) 45%, rgba(15, 13, 12, 0.42) 100%);
+            background:
+                radial-gradient(circle at 50% 44%, rgba(15, 13, 12, 0.34) 0%, rgba(15, 13, 12, 0.18) 55%, rgba(15, 13, 12, 0.56) 100%);
         }
 
         .open-hero {
             position: relative;
             z-index: 2;
             min-height: 100vh;
-            padding: 30px 48px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            min-height: 100dvh;
+            padding: 36px 52px;
+            display: grid;
+            grid-template-rows: 1fr auto;
+            align-items: center;
         }
 
-        .floating-brand {
+        .center-brand-stage {
+            grid-row: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+            padding: 24px 0;
+            opacity: 0;
+            transform: translateY(18px) scale(0.98);
+            transition: opacity 0.9s ease 0.35s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+        }
+
+        .hero-live .center-brand-stage {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .coming-badge {
+            font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            color: var(--gold-soft);
+            text-shadow: 0 3px 18px rgba(0, 0, 0, 0.65);
+            padding: 4px 18px;
+            border-bottom: 1px solid rgba(228, 194, 116, 0.55);
+        }
+
+        .center-logo-link {
             display: inline-flex;
             align-items: center;
-            align-self: flex-start;
+            justify-content: center;
             text-decoration: none;
-            opacity: 0;
-            transform: translateY(-16px);
-            transition: opacity 0.85s ease 0.35s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+            margin-top: 6px;
         }
 
-        .hero-live .floating-brand {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .floating-brand img {
-            height: 78px;
+        .center-logo-link img {
+            height: var(--brand-mark-h);
             width: auto;
+            max-width: 72vw;
             object-fit: contain;
-            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.32));
+            filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 18px rgba(228, 194, 116, 0.22));
         }
 
-        .open-bottom {
+        .editorial-footer-grid {
+            grid-row: 2;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 36px 56px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(251, 249, 244, 0.22);
+        }
+
+        .right-editorial {
+            justify-self: start;
+            width: fit-content;
+            max-width: min(100%, 44ch);
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
-            gap: 24px;
-            margin-top: auto;
-            padding-top: 48px;
-        }
-
-        .free-text-block {
-            max-width: 620px;
+            align-items: center;
+            text-align: center;
         }
 
         .reveal-clip {
             overflow: hidden;
+            width: 100%;
+            display: flex;
+            justify-content: center;
         }
 
         .reveal-line {
@@ -351,64 +353,115 @@
             opacity: 1;
         }
 
-        .hero-live .t-1 { transition-delay: 0.45s; }
-        .hero-live .t-2 { transition-delay: 0.62s; }
+        .hero-live .t-1 { transition-delay: 0.48s; }
+        .hero-live .t-2 { transition-delay: 0.64s; }
 
-        .hero-statement {
-            font-size: clamp(2.35rem, 4.3vw, 4rem);
-            line-height: 1.15;
-            font-weight: 800;
-            color: var(--ivory-ink);
-            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
-            margin-bottom: 12px;
+        .brand-logo-ar {
+            display: block;
+            height: var(--brand-mark-h);
+            width: auto;
+            max-width: 80%;
+            object-fit: contain;
+            margin-bottom: -10px;
+            filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.55));
         }
 
         .hero-summary {
-            font-size: clamp(1.08rem, 1.45vw, 1.32rem);
-            line-height: 1.85;
+            width: 100%;
+            max-width: 34ch;
+            font-size: clamp(0.98rem, 1.25vw, 1.16rem);
+            line-height: 1.82;
             color: rgba(251, 249, 244, 0.94);
-            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
-            max-width: 560px;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+            text-align: center;
         }
 
-        .side-actions {
+        .left-invite-panel {
+            justify-self: end;
+            width: fit-content;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
+            text-align: center;
             gap: 16px;
             opacity: 0;
             transform: translateY(20px);
-            transition: opacity 0.9s ease 0.85s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.85s;
+            transition: opacity 0.9s ease 0.78s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.78s;
         }
 
-        .hero-live .side-actions {
+        .hero-live .left-invite-panel {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        .invite-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .invite-label {
+            font-size: clamp(1.12rem, 1.45vw, 1.38rem);
+            font-weight: 800;
+            color: var(--ivory-ink);
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+            letter-spacing: 0.02em;
+        }
+
+        .whatsapp-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            text-decoration: none;
+            color: #ffffff;
+            background: linear-gradient(155deg, var(--wa-real) 0%, var(--wa-real-dark) 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            animation: waCalmBreath 3.8s ease-in-out infinite;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+        }
+
+        @keyframes waCalmBreath {
+            0%, 100% {
+                transform: translateY(0);
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3), 0 0 0 0 var(--wa-real-glow);
+            }
+            50% {
+                transform: translateY(-2.5px);
+                box-shadow: 0 10px 24px rgba(37, 211, 102, 0.36), 0 0 0 8px rgba(37, 211, 102, 0);
+            }
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            filter: brightness(1.05);
+            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.48);
+        }
+
+        .whatsapp-btn svg {
+            width: 26px;
+            height: 26px;
+            fill: #ffffff;
+            flex-shrink: 0;
         }
 
         .open-timer {
             direction: rtl;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .timer-caption {
-            align-self: stretch;
-            font-size: clamp(0.98rem, 1.25vw, 1.15rem);
-            font-weight: 800;
-            color: var(--ivory-ink);
-            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(251, 249, 244, 0.35);
+            align-items: center;
+            gap: 8px;
         }
 
         .timer-strip {
             direction: rtl;
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 18px;
         }
 
         .time-slot {
@@ -419,7 +472,7 @@
         .time-slot:not(:last-child)::after {
             content: "";
             position: absolute;
-            left: -10px;
+            left: -9px;
             top: 14%;
             height: 72%;
             width: 1px;
@@ -429,104 +482,81 @@
         .slot-digits {
             display: block;
             direction: ltr;
-            font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+            font-size: clamp(1.45rem, 2.2vw, 2rem);
             font-weight: 800;
             line-height: 1.05;
             color: var(--ivory-ink);
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
             font-variant-numeric: tabular-nums;
         }
 
         .slot-unit {
             display: block;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 600;
             color: rgba(251, 249, 244, 0.88);
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
-            margin-top: 4px;
-        }
-
-        .whatsapp-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 20px;
-            border-radius: 999px;
-            text-decoration: none;
-            color: var(--ivory-ink);
-            font-size: 0.88rem;
-            font-weight: 700;
-            background: rgba(15, 13, 12, 0.35);
-            border: 1px solid rgba(251, 249, 244, 0.34);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
-        }
-
-        .whatsapp-btn:hover {
-            background: rgba(228, 194, 116, 0.16);
-            border-color: rgba(228, 194, 116, 0.78);
-            color: var(--gold-soft);
-            box-shadow: 0 6px 20px rgba(228, 194, 116, 0.16);
-            transform: translateY(-1px);
-        }
-
-        .whatsapp-btn svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-            flex-shrink: 0;
+            margin-top: 3px;
         }
 
         @media (max-width: 960px) {
-            .open-bottom {
-                gap: 20px;
-                padding-top: 24px;
+            .open-hero {
+                padding: 28px 28px 32px;
+            }
+
+            .editorial-footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .right-editorial {
+                justify-self: center;
+                max-width: 100%;
+            }
+
+            .left-invite-panel {
+                justify-self: center;
+                align-items: center;
+                text-align: center;
             }
         }
 
         @media (max-width: 600px) {
             .open-hero {
-                padding: 16px 18px 20px;
-            }
-
-            .floating-brand img {
-                height: 44px;
+                padding: 18px 18px 22px;
             }
 
             .drop-logo {
                 height: 115px;
             }
 
-            .open-bottom {
-                gap: 14px;
-                padding-top: 16px;
+            .coming-badge {
+                font-size: 1rem;
+                letter-spacing: 0.12em;
             }
 
-            .hero-statement {
-                font-size: clamp(1.7rem, 7.2vw, 2.25rem);
-                line-height: 1.15;
-                margin-bottom: 6px;
+            .center-logo-link img,
+            .brand-logo-ar {
+                height: var(--brand-mark-h-mobile);
+            }
+            .brand-logo-ar {
+                margin-bottom: 0px;
             }
 
             .hero-summary {
-                font-size: 0.98rem;
-                line-height: 1.7;
+                font-size: 0.96rem;
+                line-height: 1.72;
+                max-width: 30ch;
             }
 
-            .side-actions {
-                gap: 12px;
-                width: 100%;
+            .whatsapp-btn {
+                width: 50px;
+                height: 50px;
             }
 
-            .open-timer {
-                gap: 6px;
-                width: 100%;
-            }
-
-            .timer-caption {
-                font-size: 0.92rem;
-                padding-bottom: 7px;
+            .whatsapp-btn svg {
+                width: 23px;
+                height: 23px;
             }
 
             .timer-strip {
@@ -538,17 +568,7 @@
             }
 
             .slot-digits {
-                font-size: 1.35rem;
-            }
-
-            .slot-unit {
-                font-size: 0.68rem;
-                margin-top: 2px;
-            }
-
-            .whatsapp-btn {
-                padding: 8px 16px;
-                font-size: 0.82rem;
+                font-size: 1.3rem;
             }
         }
     </style>
@@ -559,7 +579,7 @@
             <div class="seal-frame" aria-hidden="true"></div>
             <div class="ambient-glow"></div>
             <div class="logo-light-frame">
-                <img src="vr-gold.png" alt="الشعار" class="drop-logo">
+                <img src="vr-gold.png" alt="شعار ڤي آر بلازا الذهبي" class="drop-logo">
                 <span class="shimmer-beam" aria-hidden="true"></span>
             </div>
         </div>
@@ -597,22 +617,27 @@
         <video class="scene-media" muted playsinline preload="metadata">
             <source src="video10.mp4" type="video/mp4">
         </video>
+        <video class="scene-media" muted playsinline preload="metadata">
+            <source src="video11.mp4" type="video/mp4">
+        </video>
     </div>
 
     <div class="cinema-haze"></div>
     <div class="subtle-dark-scrim"></div>
 
     <section class="open-hero" id="openHero">
-        <a href="#" class="floating-brand">
-            <img src="vr-white.png" alt="الشعار">
-        </a>
+        <div class="center-brand-stage">
+            <div class="coming-badge">قريباً</div>
+            <a href="#" class="center-logo-link" aria-label="ڤي آر بلازا">
+                <img src="vr-logo-gold-en.png" alt="شعار ڤي آر بلازا الذهبي">
+            </a>
+        </div>
 
-        <div class="open-bottom">
-            <div class="free-text-block">
+        <div class="editorial-footer-grid">
+            <div class="right-editorial">
                 <div class="reveal-clip">
-                    <h1 class="hero-statement reveal-line t-1">قريباً الافتتاح</h1>
+                    <img src="vr-logo-gold-ar.png" alt="ڤي آر بلازا" class="brand-logo-ar reveal-line t-1">
                 </div>
-
                 <div class="reveal-clip">
                     <p class="hero-summary reveal-line t-2">
                         منصة للتسويق الإلكتروني يجمع الكثير من المصممات ومتاجر الازياء و الجلابيات والعبايات الخليجية.
@@ -620,9 +645,25 @@
                 </div>
             </div>
 
-            <div class="side-actions">
+            <div class="left-invite-panel">
+                <div class="invite-row">
+                    <span class="invite-label">انضمي</span>
+                    <a
+                        id="waInviteBtn"
+                        href="https://wa.me/966595559990"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="whatsapp-btn"
+                        aria-label="انضمي وتواصلي عبر واتساب"
+                        title="انضمي وتواصلي عبر واتساب"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.84 11.84 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44zm-8.46 18.33h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.83 9.83 0 0 1-1.51-5.31c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 0 1 2.89 6.98c0 5.45-4.43 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                        </svg>
+                    </a>
+                </div>
+
                 <div class="open-timer">
-                    <div class="timer-caption">موعد الافتتاح 15/1/2027</div>
                     <div class="timer-strip">
                         <div class="time-slot">
                             <span class="slot-digits" id="days">00</span>
@@ -642,23 +683,18 @@
                         </div>
                     </div>
                 </div>
-
-                <a
-                    href="https://wa.me/966566500006?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D9%8A%20%D8%A2%D8%B1%20%D8%A8%D9%84%D8%A7%D8%B2%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%88%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="whatsapp-btn"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.84 11.84 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44zm-8.46 18.33h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.83 9.83 0 0 1-1.51-5.31c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 0 1 2.89 6.98c0 5.45-4.43 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-                    </svg>
-                    <span>تواصل عبر واتساب</span>
-                </a>
             </div>
         </div>
     </section>
 
     <script>
+        const waBtn = document.getElementById('waInviteBtn');
+        const waPhone = '966595559990';
+        const waMessage = 'مرحباً ڤي آر بلازا، أرغب في الانضمام ومعرفة تفاصيل الافتتاح.';
+        if (waBtn) {
+            waBtn.href = `https://wa.me/${waPhone}?text=${encodeURIComponent(waMessage)}`;
+        }
+
         window.addEventListener('load', () => {
             const intro = document.getElementById('introScreen');
             setTimeout(() => {
@@ -669,6 +705,9 @@
 
         const backdrop = document.getElementById('videoBackdrop');
         const mediaList = Array.from(document.querySelectorAll('.scene-media'));
+        const trimBeforeEnd = {
+            2: 3 // video3.mp4 ينتقل قبل نهايته بـ 3 ثوانٍ
+        };
         let activeVideoIdx = 0;
         let isTransitioning = false;
 
@@ -689,6 +728,7 @@
             const upcoming = mediaList[targetIdx];
 
             prepareVideo(targetIdx);
+            upcoming.playbackRate = 1;
             upcoming.currentTime = 0;
             const playPromise = upcoming.play();
             if (playPromise && typeof playPromise.catch === 'function') {
@@ -711,7 +751,10 @@
         }
 
         mediaList.forEach((vid, idx) => {
+            vid.playbackRate = 1;
+
             vid.addEventListener('loadedmetadata', () => {
+                vid.playbackRate = 1;
                 if (idx === (activeVideoIdx + 1) % mediaList.length) {
                     prepareVideo(idx);
                 }
@@ -720,10 +763,13 @@
             vid.addEventListener('timeupdate', () => {
                 if (idx !== activeVideoIdx || !vid.duration || Number.isNaN(vid.duration)) return;
                 const nextIdx = (idx + 1) % mediaList.length;
-                if (vid.duration - vid.currentTime <= 2.2) {
+                const cutBeforeEnd = trimBeforeEnd[idx] ?? 0.65;
+                const preloadBeforeEnd = Math.max(2.2, cutBeforeEnd + 1.5);
+
+                if (vid.duration - vid.currentTime <= preloadBeforeEnd) {
                     prepareVideo(nextIdx);
                 }
-                if (vid.duration - vid.currentTime <= 0.65) {
+                if (vid.duration - vid.currentTime <= cutBeforeEnd) {
                     playNextVideo(nextIdx);
                 }
             });
