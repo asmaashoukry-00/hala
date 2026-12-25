@@ -78,13 +78,6 @@
             opacity: 0;
             transform: scale(0.94);
             pointer-events: none;
-            animation: sealFrameReveal 1.6s cubic-bezier(0.19, 1, 0.22, 1) 0.08s forwards;
-        }
-
-        @keyframes sealFrameReveal {
-            0% { opacity: 0; transform: scale(0.94); }
-            45% { opacity: 0.72; transform: scale(1.02); }
-            100% { opacity: 0.18; transform: scale(1.05); }
         }
 
         .ambient-glow {
@@ -100,14 +93,7 @@
             );
             opacity: 0;
             transform: scale(0.8);
-            animation: glowCalmIn 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
             pointer-events: none;
-        }
-
-        @keyframes glowCalmIn {
-            0% { opacity: 0; transform: scale(0.8); }
-            58% { opacity: 0.78; transform: scale(1.1); }
-            100% { opacity: 0.42; transform: scale(1.2); }
         }
 
         .logo-light-frame {
@@ -132,22 +118,6 @@
             transform: translateY(18px) scale(0.98);
             will-change: transform, opacity;
             filter: drop-shadow(0 6px 14px rgba(156, 116, 43, 0.14));
-            animation: logoExhibitionLift 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
-        }
-
-        @keyframes logoExhibitionLift {
-            0% {
-                opacity: 0;
-                transform: translateY(18px) scale(0.98);
-            }
-            65% {
-                opacity: 0.98;
-                transform: translateY(-2px) scale(1.01);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
         }
 
         .shimmer-beam {
@@ -166,13 +136,6 @@
             opacity: 0;
             pointer-events: none;
             will-change: transform, opacity;
-            animation: specularGlide 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
-        }
-
-        @keyframes specularGlide {
-            0% { transform: translateX(-125%); opacity: 0; }
-            25% { opacity: 0.85; }
-            100% { transform: translateX(125%); opacity: 0; }
         }
 
         .sweep-line {
@@ -189,7 +152,51 @@
                 transparent
             );
             box-shadow: 0 0 10px rgba(228, 194, 116, 0.28);
+        }
+
+        /* تبدأ حركات الانترو فقط بعد جاهزية اللوجو فعلياً */
+        .intro-ready .seal-frame {
+            animation: sealFrameReveal 1.6s cubic-bezier(0.19, 1, 0.22, 1) 0.08s forwards;
+        }
+
+        .intro-ready .ambient-glow {
+            animation: glowCalmIn 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+        }
+
+        .intro-ready .drop-logo {
+            animation: logoExhibitionLift 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+        }
+
+        .intro-ready .shimmer-beam {
+            animation: specularGlide 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+        }
+
+        .intro-ready .sweep-line {
             animation: sweepAcross 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+        }
+
+        @keyframes sealFrameReveal {
+            0% { opacity: 0; transform: scale(0.94); }
+            45% { opacity: 0.72; transform: scale(1.02); }
+            100% { opacity: 0.18; transform: scale(1.05); }
+        }
+
+        @keyframes glowCalmIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            58% { opacity: 0.78; transform: scale(1.1); }
+            100% { opacity: 0.42; transform: scale(1.2); }
+        }
+
+        @keyframes logoExhibitionLift {
+            0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+            65% { opacity: 0.98; transform: translateY(-2px) scale(1.01); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes specularGlide {
+            0% { transform: translateX(-125%); opacity: 0; }
+            25% { opacity: 0.85; }
+            100% { transform: translateX(125%); opacity: 0; }
         }
 
         @keyframes sweepAcross {
@@ -584,7 +591,7 @@
             <div class="seal-frame" aria-hidden="true"></div>
             <div class="ambient-glow"></div>
             <div class="logo-light-frame">
-                <img src="vr-gold.png" alt="شعار ڤي آر بلازا الذهبي" class="drop-logo" decoding="sync" fetchpriority="high">
+                <img id="introLogo" src="vr-gold.png" alt="شعار ڤي آر بلازا الذهبي" class="drop-logo" decoding="sync" fetchpriority="high">
                 <span class="shimmer-beam" aria-hidden="true"></span>
             </div>
         </div>
@@ -592,7 +599,7 @@
     </div>
 
     <div class="video-backdrop" id="videoBackdrop">
-        <video class="scene-media active-video" autoplay muted playsinline preload="metadata">
+        <video class="scene-media active-video" muted playsinline preload="metadata">
             <source src="video1.mp4" type="video/mp4">
         </video>
         <video class="scene-media" muted playsinline preload="none">
@@ -717,20 +724,64 @@
             }
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        function startFirstVideo() {
+            const firstVideo = mediaList[0];
+            if (!firstVideo) return;
+            firstVideo.playbackRate = 1;
+            const p = firstVideo.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(() => {});
+            }
+        }
+
+        function waitForLogoReady(imgEl, maxWaitMs = 4500) {
+            return new Promise((resolve) => {
+                let settled = false;
+                const done = () => {
+                    if (settled) return;
+                    settled = true;
+                    resolve();
+                };
+
+                const safetyTimer = setTimeout(done, maxWaitMs);
+
+                const handleLoaded = async () => {
+                    try {
+                        if (typeof imgEl.decode === 'function') {
+                            await imgEl.decode();
+                        }
+                    } catch (_) {}
+                    clearTimeout(safetyTimer);
+                    done();
+                };
+
+                if (imgEl.complete && imgEl.naturalWidth > 0) {
+                    handleLoaded();
+                } else {
+                    imgEl.addEventListener('load', handleLoaded, { once: true });
+                    imgEl.addEventListener('error', () => {
+                        clearTimeout(safetyTimer);
+                        done();
+                    }, { once: true });
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
             const intro = document.getElementById('introScreen');
-            const finishIntro = () => {
+            const introLogo = document.getElementById('introLogo');
+
+            await waitForLogoReady(introLogo, 4500);
+
+            intro.classList.add('intro-ready');
+            startFirstVideo();
+
+            setTimeout(() => {
                 if (intro.classList.contains('finished')) return;
                 intro.classList.add('finished');
                 document.body.classList.add('hero-live');
                 setTimeout(() => prepareVideo(1), 250);
-            };
-
-            const fallbackTimer = setTimeout(finishIntro, 1850);
-            window.addEventListener('load', () => {
-                clearTimeout(fallbackTimer);
-                setTimeout(finishIntro, 1450);
-            }, { once: true });
+            }, 1900);
         });
 
         function playNextVideo(targetIdx) {
